@@ -3,6 +3,10 @@ import { useNavigate } from "react-router";
 export default function Home() {
 	const navigate = useNavigate();
 
+	function handleStartQuiz() {
+		navigate("/quiz");
+	}
+
 	return (
 		<main className="flex min-h-screen flex-col items-center justify-center text-center">
 			<section className="mb-7">
@@ -12,7 +16,7 @@ export default function Home() {
 
 			<button
 				type="button"
-				onClick={() => navigate("/quiz")}
+				onClick={handleStartQuiz}
 				className="h-13 w-48 rounded-2xl bg-primary-light font-medium text-light"
 			>
 				Start Quiz
