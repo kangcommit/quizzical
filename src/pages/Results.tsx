@@ -1,18 +1,38 @@
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
+import { Button } from "../components/Button";
+import { QuizQuestion } from "../components/QuizQuestion";
+import type { QuizQuestionData } from "../types/quiz";
 
 export default function Results() {
 	const navigate = useNavigate();
+	const location = useLocation();
+
+	const { questions, answers, score } = location.state;
+
+	function handlePlayAgain() {
+		navigate("/");
+	}
 
 	return (
-		<main>
-			<h1>Results</h1>
+		<main className="mx-19 mt-10 mb-6 flex flex-col">
+			{questions.map((question: QuizQuestionData) => (
+				<QuizQuestion
+					key={question.id}
+					question={question}
+					selected={answers[question.id]}
+					showResult
+				/>
+			))}
 
-			<p>Correct: 7</p>
-			<p>Incorrect: 3</p>
+			<div className="flex flex-row items-center justify-center gap-6">
+				<p className="font-bold text-primary text-xs">
+					You scored {score}/{questions.length} correct answers
+				</p>
 
-			<button type="button" onClick={() => navigate("/")}>
-				Play Again
-			</button>
+				<Button size="sm" onClick={handlePlayAgain}>
+					Play Again
+				</Button>
+			</div>
 		</main>
 	);
 }
