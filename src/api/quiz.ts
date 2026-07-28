@@ -4,7 +4,7 @@ import type { QuizApiResponse, QuizQuestionData } from "../types/quiz";
 
 export async function getQuestions(): Promise<QuizQuestionData[]> {
 	const response = await fetch(
-		"https://opentdb.com/api.php?amount=5&type=multiple",
+		"https://opentdb.com/api.php?amount=10&type=multiple",
 	);
 
 	if (!response.ok) {
