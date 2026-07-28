@@ -12,7 +12,9 @@ export default function Home() {
 		<main className="flex min-h-screen flex-col items-center justify-center">
 			<section className="mb-7 text-center">
 				<h1 className="font-bold text-3xl text-primary">Quizzical</h1>
-				<p className="mt-2 text-primary">Some description if needed</p>
+				<p className="mt-2 text-primary">
+					A fun trivia app to test your knowledge
+				</p>
 			</section>
 
 			<Button size="lg" onClick={handleStartQuiz}>
